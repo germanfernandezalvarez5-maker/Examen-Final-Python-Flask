@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculo de compras</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="contenedor">
+
+        <h1>Calculo de compras</h1>
+
+        <p class="subtitulo">
+            Ingresa tus datos para calcular el valor de tus pinturas.
+        </p>
+
+        <form method="POST" action="/ejercicio1">
+
+            <label>Ingresa tu nombre</label>
+            <input type="text" name="nombre" placeholder="Tu nombre" required>
+
+            <label>Ingresa tu edad</label>
+            <input type="number" name="edad" min="0" placeholder="Tu edad" required>
+
+            <label>Ingresa la cantidad de tarros de pintura a comprar</label>
+            <input type="number" name="cantidad" min="1" placeholder="Cantidad de tarros" required>
+
+            <button type="submit" class="boton">
+                Calcular
+            </button>
+
+        </form>
+
+        {% if error %}
+            <div class="resultado">
+                <p>{{ error }}</p>
+            </div>
+        {% endif %}
+
+        {% if resultado %}
+
+            <div class="resultado">
+
+                <h2>Resultado de la compra</h2>
+
+                <p>Nombre del cliente: {{ resultado.nombre }}</p>
+
+                <p>Total sin descuento: ${{ "{:,.0f}".format(resultado.total).replace(",", ".") }}</p>
+
+                <p>El descuento es: ${{ "{:,.0f}".format(resultado.descuento).replace(",", ".") }}</p>
+
+                <p>Total a pagar: ${{ "{:,.0f}".format(resultado.total_pagar).replace(",", ".") }}</p>
+
+            </div>
+
+        {% endif %}
+
+        <a href="/" class="boton">Volver al menú</a>
+
+    </div>
+
+</body>
+</html>
